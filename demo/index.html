@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.modrinth.com https://api.mcsrvstat.us; img-src 'self' data: https://cdn.modrinth.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SaGang Launcher (vista de muestra)</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="lunar.css" />
+  <link rel="stylesheet" href="visual.css" />
+  <link rel="stylesheet" href="social.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <canvas id="sparks"></canvas>
+    <canvas id="ocean"></canvas>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+  </div>
+
+  <header class="titlebar">
+    <div class="brand">
+      <img src="assets/logo-512.png" alt="" />
+      <span class="brand-name">SaGang</span>
+      <span class="brand-sub">Launcher</span>
+      <span class="brand-ver" id="appVersion"></span>
+    </div>
+    <div class="drag-space"></div>
+    <div class="win-controls">
+      <button class="win-btn" data-win="min" title="Minimizar" aria-label="Minimizar">
+        <svg viewBox="0 0 10 10"><path d="M1 5h8" /></svg>
+      </button>
+      <button class="win-btn" data-win="max" title="Maximizar" aria-label="Maximizar">
+        <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" /></svg>
+      </button>
+      <button class="win-btn close" data-win="close" title="Cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="side-head">
+        <h2 class="pixel">Instancias</h2>
+        <span class="side-actions">
+          <button class="icon-btn" id="btnImport" title="Importar modpack o pack de Bedrock" aria-label="Importar modpack o pack de Bedrock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg></button>
+          <button class="icon-btn accent" id="btnNew" title="Nueva instancia" aria-label="Nueva instancia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+        </span>
+      </div>
+      <div class="instance-list" id="instanceList"></div>
+
+      <button class="servers-btn" id="btnServers" title="Servidores asociados a SaGang">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v5a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zm0 9h16a1 1 0 011 1v5a1 1 0 01-1 1H4a1 1 0 01-1-1v-5a1 1 0 011-1zM6.5 7.5a1 1 0 100 .01zm0 9a1 1 0 100 .01z"/></svg>
+        <span class="servers-text">
+          <span>Servidores</span>
+        </span>
+      </button>
+
+      <button class="servers-btn friends-btn hidden" id="btnFriends" title="Amigos y perfil SaGang">
+        <!-- Icono: "users" de Lucide (ISC), https://lucide.dev -->
+        <svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        <span class="servers-text">
+          <span>Amigos</span>
+        </span>
+        <span class="friends-badge hidden" id="friendsBadge" aria-label="Solicitudes pendientes"></span>
+      </button>
+
+      <div class="account" id="accountBox">
+        <button class="account-main" id="btnAccounts" title="Cuentas"></button>
+        <button class="gear-btn" id="btnSettings" title="Ajustes globales" aria-label="Ajustes globales">
+          <!-- Icono: "settings" de Lucide (ISC), https://lucide.dev -->
+        <svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>
+        </button>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage"></section>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="ocean.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

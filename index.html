@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://api.mcsrvstat.us; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SaGang Launcher: launcher de Minecraft Java para Windows</title>
+<meta name="description" content="Launcher de Minecraft Java para Windows 10 y 11: instancias separadas, mods de Modrinth, copias de tus mundos y chat con tus amigos.">
+<meta name="theme-color" content="#071422">
+<link rel="canonical" href="https://sagang.club/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sagang.club/">
+<meta property="og:image" content="https://sagang.club/assets/icon-512.png">
+<meta property="og:title" content="SaGang Launcher">
+<meta property="og:description" content="Launcher de Minecraft Java para Windows, con mods, mundos y amigos en la misma ventana.">
+<link rel="icon" href="assets/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="sea" aria-hidden="true"><canvas id="ocean"></canvas></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio"><img src="assets/icon-64.png" alt="" width="36" height="36"><span>SaGang Launcher</span></a>
+    <nav aria-label="Secciones">
+      <a href="#mods">Mods</a>
+      <a href="#instancias">Instancias</a>
+      <a href="#amigos">Amigos</a>
+      <a href="#mundos">Mundos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="https://discord.gg/8wR4jBcuPn" rel="noopener">Discord</a>
+    </nav>
+    <a class="btn small" href="#descargar">Descargar</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero wrap" id="inicio">
+    <div class="hero-text">
+      <h1>Un launcher de Minecraft con tus mods, tus mundos y tus amigos dentro</h1>
+      <p class="lead">Crea una instancia para cada forma de jugar, instala mods de Modrinth sin salir de la ventana y entra al servidor donde está tu grupo.</p>
+      <div class="cta">
+        <a class="btn" data-download href="https://github.com/mirongithub/saganglauncher/releases/download/v1.9.8/SaGang-Launcher-Setup-1.9.8.exe">Descargar para Windows</a>
+        <p class="meta">Versión <span data-version>1.9.8</span> · <span data-size>89 MB</span> · Windows 10 y 11<br>Necesitas una cuenta premium de Minecraft Java</p>
+      </div>
+    </div>
+    <img class="hero-logo" src="assets/logo-recorte.webp" alt="Logo de SaGang: una espada con empuñadura dorada sobre un escudo azul" width="1000" height="1000">
+  </section>
+
+  <section class="live wrap" aria-labelledby="live-t">
+    <div class="live-bar">
+      <h2 id="live-t"><span class="only-wide">Pruébalo aquí mismo</span><span class="only-narrow">Así se ve por dentro</span></h2>
+      <div class="jumps" role="group" aria-label="Ir a una vista del launcher">
+        <button type="button" data-go="mods">Mods</button>
+        <button type="button" data-go="explorar">Modrinth</button>
+        <button type="button" data-go="nueva">Crear instancia</button>
+        <button type="button" data-go="mundos">Mundos</button>
+        <button type="button" data-go="amigos">Amigos</button>
+        <button type="button" data-go="jugar">Jugar</button>
+      </div>
+    </div>
+    <div class="frame" id="frame">
+      <img src="assets/ui-launcher.webp" alt="Ventana de SaGang Launcher con la lista de instancias a la izquierda, el botón Jugar y los mods instalados" width="2360" height="1480">
+      <button type="button" class="wake" id="wake" hidden><span>Haz clic para usarlo</span></button>
+    </div>
+    <p class="note"><span class="only-wide">Es la interfaz real del launcher, funcionando en tu navegador con datos de muestra. No instala ni cambia nada en tu PC.</span><span class="only-narrow">Captura del launcher con datos de muestra. En una pantalla más ancha puedes usarlo desde esta página.</span></p>
+  </section>
+
+  <div class="deep">
+    <section class="wrap block" id="mods">
+      <div class="split-head">
+        <h2>Mods de Modrinth, ya filtrados para tu versión</h2>
+        <p>Busca mods, packs de texturas, shaders o modpacks completos. Solo ves lo que funciona con la versión y el loader de esa instancia, y se instala con un botón.</p>
+      </div>
+      <div class="pair">
+        <figure>
+          <img src="assets/ui-explorar.webp" alt="Buscador de Modrinth dentro del launcher, con Fabric API y Sodium entre los resultados" width="1656" height="1120" loading="lazy">
+          <figcaption>El catálogo de Modrinth se consulta en directo.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ui-mods.webp" alt="Lista de mods instalados, cada uno con un interruptor" width="1656" height="904" loading="lazy">
+          <figcaption>Apaga un mod con el interruptor y sigue ahí para cuando lo quieras. ¿Tienes un .jar? Arrástralo a la lista.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap block inst" id="instancias">
+      <figure><img src="assets/ui-nueva.webp" alt="Formulario para crear una instancia: nombre, versión de Minecraft, loader y RAM" width="1200" height="1152" loading="lazy"></figure>
+      <div>
+        <h2>Una instancia para cada forma de jugar</h2>
+        <p>Cada una guarda sus propios mods, mundos y ajustes. Lo que pruebes en una no toca las demás.</p>
+        <dl>
+          <div><dt>Loaders</dt><dd>Vanilla, Fabric, Forge y NeoForge</dd></div>
+          <div><dt>Versiones</dt><dd>Las publicadas de Minecraft Java y, si quieres, las snapshots</dd></div>
+          <div><dt>Modpacks</dt><dd>Desde Modrinth o con tu archivo .mrpack</dd></div>
+          <div><dt>Memoria</dt><dd>De 1 a 16 GB, igual para todas o distinta en cada una</dd></div>
+          <div><dt>Java</dt><dd>El launcher descarga el que necesita cada versión</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block friends" id="amigos">
+      <div class="wrap friends-in">
+        <div class="friends-text">
+          <h2>Mira dónde juegan tus amigos y entra</h2>
+          <p>Agrégalos por su nombre de Minecraft. Ves quién está jugando, en qué servidor, y entras con un botón. También hay chat, solo entre amigos.</p>
+          <p>Si conectas Twitch o Kick, tus amigos ven cuándo estás en directo.</p>
+          <h3>Lo que decides tú</h3>
+          <ul>
+            <li>El servidor en el que juegas no se muestra hasta que lo activas.</li>
+            <li>Puedes aparecer como invisible, bloquear o reportar.</li>
+            <li>Los mensajes se borran a los 7 días.</li>
+            <li>Puedes borrar tu perfil cuando quieras.</li>
+            <li>Tu contraseña y tu sesión de Minecraft nunca llegan a SaGang.</li>
+          </ul>
+        </div>
+        <img class="f-list" src="assets/ui-amigos.webp" alt="Lista de amigos de muestra: uno jugando en sagang.club con botón Unirse y otro en directo" width="780" height="1364" loading="lazy">
+        <img class="f-chat" src="assets/ui-chat.webp" alt="Chat de muestra con un amigo que avisa de que está en el servidor" width="880" height="1080" loading="lazy">
+      </div>
+    </section>
+
+    <section class="wrap block worlds" id="mundos">
+      <div>
+        <h2>Copia tu mundo antes de probar algo raro</h2>
+        <p>Guarda una copia cuando quieras y vuelve a ese punto con un clic. Al restaurar, el mundo que tenías no se borra: queda guardado aparte.</p>
+      </div>
+      <figure><img src="assets/ui-mundos.webp" alt="Panel de mundos y copias de seguridad con botones para copiar y restaurar" width="1656" height="740" loading="lazy"></figure>
+    </section>
+
+    <section class="wrap block client">
+      <div class="split-head">
+        <h2>SaGang Client viene incluido</h2>
+        <p>Es un mod de Fabric que el launcher añade solo a las instancias compatibles. Si falta Fabric API, también la instala.</p>
+      </div>
+      <dl class="client-list">
+        <div><dt>Toggle sprint</dt><dd>Pulsa una vez y corres sin mantener la tecla. Sigue activo después de morir.</dd></div>
+        <div><dt>Freelook</dt><dd>Gira la cámara alrededor de tu personaje sin cambiar hacia dónde caminas.</dd></div>
+        <div><dt>Versiones</dt><dd>Estas dos funciones van en 1.21.11, 26.1, 26.2 y 26.3, con Fabric.</dd></div>
+      </dl>
+      <div class="mods-head">
+        <h3>Otras 26 funciones en Minecraft 1.21.11</h3>
+        <p>Abre el menú con Shift derecho. Ahí enciendes cada función, le pones una tecla y mueves o agrandas lo que sale en pantalla.</p>
+      </div>
+      <div class="mods">
+        <section>
+          <h4>Para PvP</h4>
+          <ul>
+            <li><strong>Teclas</strong> W, A, S, D y espacio en pantalla.</li>
+            <li><strong>CPS</strong> Tus clics por segundo.</li>
+            <li><strong>Combo</strong> Golpes seguidos sin recibir daño.</li>
+            <li><strong>Cooldowns</strong> Lo que falta para usar la perla o el escudo.</li>
+            <li><strong>Contador</strong> Manzanas doradas, perlas, flechas y tótems que llevas.</li>
+            <li><strong>Mira</strong> Estrella, corazón, flor, punto o cruz, en seis colores.</li>
+            <li><strong>TNT</strong> Segundos que le quedan a la TNT encendida más cercana.</li>
+            <li><strong>Sin sacudida</strong> La cámara no tiembla cuando te pegan.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Tu personaje</h4>
+          <ul>
+            <li><strong>Armadura</strong> Durabilidad de lo que llevas puesto y en la mano.</li>
+            <li><strong>Aviso de durabilidad</strong> Te avisa antes de que se rompa una pieza.</li>
+            <li><strong>Efectos</strong> Pociones activas y el tiempo que les queda.</li>
+            <li><strong>Saturación</strong> Tu hambre, tu saturación y lo que te daría la comida de la mano.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Ver y orientarte</h4>
+          <ul>
+            <li><strong>Zoom</strong> De 2x a 8x con la tecla C.</li>
+            <li><strong>Brillo</strong> Ves en la oscuridad sin antorchas.</li>
+            <li><strong>Coordenadas</strong> Tu posición y hacia dónde miras.</li>
+            <li><strong>Punto</strong> Marca un sitio y te dice a qué distancia está.</li>
+            <li><strong>Qué miras</strong> El nombre del bloque o la criatura que tienes delante.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Rendimiento y tiempo</h4>
+          <ul>
+            <li><strong>FPS</strong> Los fotogramas por segundo.</li>
+            <li><strong>Ping</strong> Tu conexión con el servidor.</li>
+            <li><strong>TPS</strong> Estimación de cómo va el servidor.</li>
+            <li><strong>RAM</strong> La memoria que usa el juego.</li>
+            <li><strong>Reloj</strong> La hora y cuánto llevas jugando.</li>
+            <li><strong>Cronómetro</strong> Para medir lo que quieras.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Amigos y aspecto</h4>
+          <ul>
+            <li><strong>Amigos</strong> Quién está en línea, en qué servidor, y chat sin salir del juego.</li>
+            <li><strong>Menú principal</strong> Botones de SaGang en la pantalla de inicio, con tu skin.</li>
+            <li><strong>Tema</strong> Colores SaGang, Coral o Clásico.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap block rest">
+      <h2>También hace esto</h2>
+      <ul>
+        <li><strong>Skins y capas.</strong> Sube tu skin, clásica o slim, y elige entre las capas que ya tiene tu cuenta.</li>
+        <li><strong>Lista de servidores.</strong> Añade los tuyos, mira el ping y los jugadores, y entra sin escribir la IP.</li>
+        <li><strong>Registro del juego.</strong> Si algo falla, lees lo que pasó sin buscar archivos.</li>
+        <li><strong>Argumentos de Java.</strong> Ajústalos en cada instancia si sabes lo que necesitas.</li>
+        <li><strong>Inicio de sesión de Microsoft.</strong> Con un código, en la página de Microsoft.</li>
+        <li><strong>Actualizaciones.</strong> Llegan solas y descargan solo lo que cambió.</li>
+      </ul>
+    </section>
+
+    <section class="wrap server" aria-label="Servidor de SaGang">
+      <p><strong>SaGang también es un servidor de Minecraft Java.</strong> El launcher entra directo, o puedes usar la IP. <span id="online" role="status"></span></p>
+      <button type="button" class="ip" id="ip"><code>sagang.club</code><span aria-live="polite">Copiar IP</span></button>
+    </section>
+
+    <section class="wrap block faq" id="preguntas">
+      <h2>Preguntas antes de instalar</h2>
+      <div>
+        <details><summary>¿Funciona con cuentas no premium?</summary><p>No. Inicias sesión con la cuenta de Microsoft que tiene Minecraft Java comprado.</p></details>
+        <details><summary>Windows me avisa al abrir el instalador, ¿es normal?</summary><p>Sí, puede pasar. El instalador todavía no lleva firma digital y SmartScreen suele avisar en esos casos. Comprueba que lo descargaste desde esta página o desde <a href="https://github.com/mirongithub/saganglauncher/releases" rel="noopener">las versiones en GitHub</a>; después puedes elegir «Más información» y «Ejecutar de todas formas».</p></details>
+        <details><summary>¿Tengo que instalar Java?</summary><p>No. El launcher descarga la versión de Java que necesita cada versión de Minecraft.</p></details>
+        <details><summary>¿Puedo jugar en otros servidores?</summary><p>Sí, en cualquiera de Minecraft Java. Puedes guardarlos en la lista de servidores del launcher.</p></details>
+        <details><summary>¿Hay versión para Mac, Linux o Bedrock?</summary><p>No. Es para Minecraft Java en Windows 10 y 11.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="final" id="descargar">
+    <div class="wrap">
+      <img class="sword" src="assets/espada-diamante.png" alt="" width="16" height="16">
+      <h2>Descarga SaGang Launcher</h2>
+      <p>Instálalo, inicia sesión con Microsoft y crea tu primera instancia.</p>
+      <a class="btn" data-download href="https://github.com/mirongithub/saganglauncher/releases/download/v1.9.8/SaGang-Launcher-Setup-1.9.8.exe">Descargar para Windows</a>
+      <p class="meta">Versión <span data-version>1.9.8</span> · <span data-size>89 MB</span> · Windows 10 y 11</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>SaGang Launcher no está afiliado a Mojang ni a Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+    <p><a href="https://discord.gg/8wR4jBcuPn" rel="noopener">Discord</a><a href="https://github.com/mirongithub/saganglauncher/releases" rel="noopener">Versiones en GitHub</a></p>
+  </div>
+</footer>
+<script src="demo/ocean.js" defer></script>
+<script src="js/web.js" defer></script>
+</body>
+</html>

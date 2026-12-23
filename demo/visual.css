@@ -1,0 +1,186 @@
+/* =====================================================================
+   SaGang Launcher - mejoras visuales (diciembre 2026)
+   Se carga después de lunar.css. Cada bloque es una mejora aparte:
+   para deshacer una, basta con borrar su bloque (y su cambio en app.js,
+   si lo tiene). No cambia descargas, inicio de sesión ni seguridad.
+   ===================================================================== */
+
+/* ---------- Mejora 1: letra en dos niveles ----------
+   Inter (la misma del mod SaGang Client) para todo lo que se lee.
+   Chakra Petch solo para títulos, marca y el botón JUGAR. */
+:root {
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+}
+body { font-family: var(--font-ui); }
+.brand-name, .brand-sub, .hero-kicker, .hero-title, .welcome h1, .modal-card h3,
+.btn.btn-primary, .tile, .avatar, .mod-icon, .result-icon, .seg-opt .dot, .range-val, .code-box { font-family: var(--font-display); }
+.pixel { font-family: var(--font-ui); }
+.tile { font-weight: 700; }
+.mod-icon, .result-icon, .seg-opt .dot { font-weight: 700; }
+.code-box { font-weight: 700; }
+/* Pestañas y encabezados en minúscula normal: se leen más rápido. */
+.tab { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.side-head h2 { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.modal-card h3 { text-transform: none; letter-spacing: 0.5px; }
+.chip, .hint, .inst-sub, .mod-size { font-feature-settings: "tnum" 1; }
+
+/* ---------- Mejora 2: portada más limpia y JUGAR con el progreso adentro ---------- */
+.hero { min-height: max(250px, calc(100vh - 44px - 330px)); padding-bottom: 26px; }
+.hero-head { gap: 18px; padding-right: 320px; }
+.hero-head .tile.big { width: 76px; height: 76px; border-radius: 18px; font-size: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 30px rgba(0, 0, 0, 0.45); }
+.hero-head .tile.big.emoji { font-size: 40px; }
+.hero-kicker { color: var(--gold, #ffc63a); font-size: 11px; letter-spacing: 4px; }
+.hero-head .hero-title { font-size: 44px; line-height: 1.05; margin: 2px 0 8px; word-break: break-word; }
+.hero-meta { color: #c9d1de; font-size: 14px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+
+.play-row { bottom: 26px; width: 290px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; }
+.btn.btn-primary.play-btn { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 100%; padding: 15px 12px 13px; letter-spacing: 0; font-size: inherit; }
+.play-btn > span { position: relative; z-index: 1; }
+.play-btn .play-main { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 6px; line-height: 1.15; }
+.play-btn .play-sub { font-family: var(--font-ui); font-weight: 600; font-size: 12px; opacity: 0.75; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play-btn > .play-fill { position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: 0;
+  background: linear-gradient(90deg, rgba(56, 211, 255, 0.22), rgba(56, 211, 255, 0.45)); transition: width 450ms var(--ease-out, ease); }
+.play-btn > .play-fill.indeterminate { width: 35%; animation: slide 1.2s ease-in-out infinite; }
+.btn.btn-primary.play-btn.busy, .btn.btn-primary.play-btn.busy:hover:not(:disabled) { background: #0f2230; color: #f1f4f9;
+  box-shadow: inset 0 0 0 1px rgba(56, 211, 255, 0.35); transform: none; cursor: progress; }
+.play-btn.busy .play-main { letter-spacing: 3px; }
+.play-btn.busy .play-sub { opacity: 0.85; }
+.play-btn.busy::after { display: none; }
+.btn.btn-primary.play-btn.failed, .btn.btn-primary.play-btn.failed:hover:not(:disabled) { background: rgba(245, 184, 61, 0.1); color: #f5c25a;
+  box-shadow: inset 0 0 0 1px rgba(245, 184, 61, 0.6); }
+.play-btn.failed .play-main { letter-spacing: 3px; }
+.play-btn.stop .play-main { letter-spacing: 4px; }
+/* DETENER seguía poniéndose celeste al pasar el mouse: ahora se queda rojo. */
+.btn.btn-primary.stop:hover:not(:disabled) { background: linear-gradient(180deg, #ff8f99, #f25a6b); box-shadow: 0 20px 50px rgba(240, 71, 90, 0.5); }
+
+.quick-join { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; text-align: left;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.12); color: #c9d1de; font-size: 12.5px;
+  backdrop-filter: blur(8px); transition: background-color 160ms ease, border-color 160ms ease; }
+.quick-join:hover:not(:disabled) { background: rgba(0, 0, 0, 0.6); border-color: rgba(56, 211, 255, 0.4); }
+.quick-join:disabled { opacity: 0.5; cursor: not-allowed; }
+.quick-join b { color: #f1f4f9; font-weight: 600; }
+.qj-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qj-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #98a2b3; }
+.qj-dot.on { background: #6ee7a0; }
+.qj-dot.off { background: #ff6b6b; }
+.qj-status { color: #6ee7a0; white-space: nowrap; }
+.qj-status.off { color: #ff8a8a; }
+
+/* ---------- Mejora 3: lista de mods más clara ---------- */
+.panel-head h3 { display: flex; align-items: baseline; gap: 10px; }
+.mod-count { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--muted); }
+.mod-search { width: 190px; padding: 7px 11px; font-size: 13px; }
+.mod-list { gap: 2px; }
+.mod { padding: 8px 10px; border-radius: 10px; background: transparent; }
+.mod:nth-child(odd) { background: rgba(255, 255, 255, 0.025); }
+.mod-icon.mod-mono { width: 32px; height: 32px; border-radius: 9px; color: #fff; font-size: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.mod-icon.mod-mono.sagang { background: #10203a; overflow: hidden; }
+.mod-icon.mod-mono.sagang img { width: 100%; height: 100%; object-fit: contain; }
+.mod-name { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.mod-name b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.mod-ver { color: var(--muted); font-size: 12.5px; flex: none; }
+.mod-tag { flex: none; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.mod-tag.gold { border: 1px solid rgba(255, 198, 58, 0.45); color: #ffc63a; }
+.mod-tag.off-tag { display: none; background: rgba(255, 255, 255, 0.08); color: #c9d1de; }
+.mod.off { opacity: 0.6; }
+.mod.off .off-tag { display: inline-block; }
+
+/* ---------- Mejora 4: foco visible con el teclado ----------
+   Al moverse con Tab se ve en qué botón se está. Con el mouse no aparece. */
+:focus-visible { outline: 2px solid rgba(143, 230, 255, 0.95); outline-offset: 2px; }
+.input:focus-visible { outline: none; }
+.tab:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.inst-card:focus-visible { outline-offset: 1px; }
+.switch input:focus-visible + span { outline: 2px solid rgba(143, 230, 255, 0.95); outline-offset: 2px; }
+.seg-opt input:focus-visible + div { outline: 2px solid rgba(143, 230, 255, 0.95); outline-offset: 2px; }
+
+/* ---------- Mejora 5: el dorado de la marca en los detalles ---------- */
+.brand-ver { margin-left: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 198, 58, 0.4);
+  color: #ffc63a; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; -webkit-app-region: no-drag; }
+.brand-ver:empty { display: none; }
+.pack-section h4 { color: #ffc63a; }
+.status.on::before { box-shadow: 0 0 0 3px rgba(110, 231, 160, 0.15); }
+::selection { background: rgba(255, 198, 58, 0.85); color: #1a1204; }
+
+/* ---------- Mejora 6: barra lateral más limpia ---------- */
+.icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: #c9d1de;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+  transition: background-color 160ms ease, transform 300ms var(--ease-out, ease); }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; transform: translateY(-1px); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn.accent { background: var(--accent); border-color: transparent; color: #04131c; }
+.icon-btn.accent:hover { background: #6ae3ff; color: #04131c; }
+.side-head { margin-bottom: 12px; }
+.inst-card { border: 1px solid transparent; border-radius: 12px; }
+.inst-card.active { background: rgba(56, 211, 255, 0.1); border-color: rgba(56, 211, 255, 0.28); }
+.inst-card .tile:not(.big) { width: 42px; height: 42px; border-radius: 11px; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.servers-btn { text-align: left; }
+.servers-text { display: flex; flex-direction: column; min-width: 0; }
+.servers-sub { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.servers-sub:has([data-main-status]:empty) { display: none; }
+.servers-sub [data-main-status].off { color: #ff8a8a; }
+.tile { background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.2)); }
+
+/* ---------- Mejora 7: tarjeta de servidor ---------- */
+.server-card { position: relative; overflow: hidden; padding: 18px 20px 18px 24px; }
+.server-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #38d3ff, #ffc63a); opacity: 0.8; }
+.server-name { font-family: var(--font-display); font-size: 19px; letter-spacing: 0.5px; }
+.ping-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.ping-bars i { width: 3px; border-radius: 1px; background: rgba(255, 255, 255, 0.18); }
+.ping-bars i:nth-child(1) { height: 4px; } .ping-bars i:nth-child(2) { height: 7px; }
+.ping-bars i:nth-child(3) { height: 10px; } .ping-bars i:nth-child(4) { height: 14px; }
+.ping-bars[data-level="1"] i:nth-child(-n+1) { background: #ff8a8a; }
+.ping-bars[data-level="2"] i:nth-child(-n+2) { background: #f5c25a; }
+.ping-bars[data-level="3"] i:nth-child(-n+3), .ping-bars[data-level="4"] i { background: #6ee7a0; }
+.players-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.players-bar > i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #38d3ff, #6ee7a0);
+  transition: width 600ms var(--ease-out, ease); }
+
+/* ---------- Mejora 8: filas de carga ---------- */
+.skeleton { display: flex; flex-direction: column; gap: 6px; }
+.skel-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; }
+.skel-row i { display: block; border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.11) 50%, rgba(255, 255, 255, 0.05) 100%);
+  background-size: 200% 100%; animation: skel 1.3s ease-in-out infinite; }
+.skel-icon { width: 32px; height: 32px; flex: none; }
+.skel-line { height: 12px; flex: 0 1 46%; }
+.skel-row:nth-child(2) .skel-line { flex-basis: 34%; } .skel-row:nth-child(3) .skel-line { flex-basis: 52%; }
+.skel-row:nth-child(4) .skel-line { flex-basis: 28%; } .skel-row:nth-child(5) .skel-line { flex-basis: 40%; }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ---------- Mejora 9: un solo estilo para los botones de acento ----------
+   Antes cada botón (Guardar, Crear, Unirse...) llevaba sus propios estilos sueltos. */
+.btn.btn-primary.btn-accent { font-family: var(--font-ui); font-weight: 700; font-size: 14px; letter-spacing: 0;
+  padding: 11px 22px; border-radius: 10px; box-shadow: 0 8px 22px rgba(31, 178, 236, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+.btn.btn-primary.btn-accent.btn-sm { font-size: 13px; padding: 10px 18px; }
+.btn.btn-primary.btn-accent:hover:not(:disabled) { box-shadow: 0 12px 28px rgba(31, 178, 236, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+
+/* ---------- Mejora 10: pantalla de bienvenida (sin instancias) ---------- */
+.welcome img { width: 132px; height: 132px; margin-bottom: 10px; }
+.welcome .hero-kicker { margin-top: 8px; }
+.welcome h1 { font-size: 40px; letter-spacing: 1px; text-transform: none; margin: 8px 0 12px; }
+.welcome p { color: #c9d1de; font-size: 15px; }
+.welcome-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.welcome-actions .btn.btn-primary { font-size: 20px; letter-spacing: 4px; padding: 18px 56px; }
+.welcome-actions .btn-ghost { padding: 9px 18px; }
+
+/* ---------- Prueba: fondo submarino animado (ocean.js) ----------
+   Se dibuja en pixel art a un tercio de la resolución y se agranda sin suavizar.
+   Si el canvas no arranca, queda la imagen de siempre detrás. */
+#ocean { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.ocean-on .bg::after {
+  background:
+    linear-gradient(90deg, rgba(6, 10, 18, 0.9) 0, rgba(6, 10, 18, 0.6) 270px, rgba(6, 10, 18, 0.08) 60%, rgba(6, 10, 18, 0.12) 100%),
+    linear-gradient(0deg, rgba(6, 10, 18, 0.9) 0, rgba(6, 10, 18, 0.3) 36%, transparent 66%),
+    linear-gradient(180deg, rgba(6, 10, 18, 0.55) 0, transparent 20%);
+}
+
+/* ---------- SaGang Client fijo: sin interruptor ni botón de borrar ---------- */
+.mod-lock { width: 84px; flex: none; display: flex; justify-content: flex-end; align-items: center; color: #ffc63a; padding-right: 7px; }
+.mod-lock svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
